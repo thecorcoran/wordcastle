@@ -73,9 +73,6 @@ export function renderHomeScreen(
       'div',
       null,
       h('h1', { className: 'wc-castle-title' }, `Hello, ${state.childName || 'Builder'}!`),
-      state.streakDays > 0
-        ? h('span', { className: 'wc-streak-pill' }, `🏰 ${state.streakDays} ${state.streakDays === 1 ? 'day' : 'days'} in a row`)
-        : null,
     ),
     h(
       'div',

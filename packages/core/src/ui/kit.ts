@@ -101,13 +101,14 @@ export function btn(
   variant: 'primary' | 'secondary' | 'ghost' | 'calm' = 'secondary',
   extra: ElementProps = {},
 ): HTMLButtonElement {
+  const { className: extraClass, ...rest } = extra;
   return h(
     'button',
     {
       type: 'button',
-      className: `wc-btn wc-btn-${variant} ${extra.className ?? ''}`.trim(),
+      ...rest,
+      className: `wc-btn wc-btn-${variant} ${extraClass ?? ''}`.trim(),
       onClick,
-      ...extra,
     },
     label,
   );

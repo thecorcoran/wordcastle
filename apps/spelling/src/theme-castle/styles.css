@@ -163,147 +163,28 @@
   color: #FFFFFF;
 }
 
-.wc-castle-preview {
-  width: 100%;
-  max-height: 140px;
-  border-radius: 10px;
-}
-
-.wc-sky-morning { background: linear-gradient(180deg, rgba(217, 162, 27, 0.08), transparent); }
-.wc-sky-day { background: linear-gradient(180deg, rgba(91, 127, 166, 0.08), transparent); }
-.wc-sky-evening { background: linear-gradient(180deg, rgba(156, 61, 47, 0.08), transparent); }
-.wc-sky-night { background: linear-gradient(180deg, rgba(43, 43, 43, 0.08), transparent); }
-
-.wc-badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.wc-badge {
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  background: var(--wc-mortar);
-  color: var(--wc-muted);
-}
-
-.wc-badge-earned {
-  background: var(--wc-gold);
-  color: #1F2022;
-  font-weight: 700;
-}
-
-.wc-wings-grid,
-.wc-rooms-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.9rem;
-}
-
-.wc-wing-card,
-.wc-room-card {
-  text-align: left;
-  cursor: pointer;
-  width: 100%;
-}
-
-.wc-wing-title {
-  font-weight: 800;
-  font-size: 1.15rem;
-  margin-bottom: 0.25rem;
-}
-
-.wc-wing-flag {
-  display: inline-block;
-  margin-top: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--wc-banner);
-}
-
-.wc-stone-wall {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 0.65rem;
-}
-
-.wc-stone-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.5rem;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  background: var(--wc-surface);
-  color: var(--wc-text);
-  cursor: pointer;
-}
-
-.wc-stone-btn:hover {
-  border-color: var(--wc-stone-2);
-}
-
-.wc-stone-svg {
-  width: 80px;
-  height: 48px;
-}
-
-.wc-stone-word {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.wc-streak-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  background: var(--wc-mortar);
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.wc-meter-bar {
-  width: 100%;
-  height: 18px;
-  background: var(--wc-mortar);
-  border-radius: 999px;
-  overflow: hidden;
-  margin: 0.5rem 0;
-}
-
-.wc-meter-fill {
-  height: 100%;
-  background: var(--wc-primary);
-  width: 0%;
-  transition: width 60ms linear;
-}
-
-.wc-table-wrap {
-  overflow-x: auto;
-}
-
-.wc-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 1rem;
-}
-
-.wc-table th,
-.wc-table td {
-  text-align: left;
-  padding: 0.5rem 0.65rem;
-  border-bottom: 1px solid var(--wc-border);
-}
-
-@keyframes wcSettle {
-  0% { transform: translateY(-6px); }
-  100% { transform: translateY(0); }
-}
+/* Simple stones, Fact Garden style: one colored block per word */
+.wc-mini-wrap { text-align: center; }
+.wc-mini-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(14px, 1fr)); gap: 4px; max-width: 420px; margin: 0 auto; padding: 10px; border: 1px solid var(--wc-border); border-radius: 12px; background: var(--wc-surface); }
+.wc-mini-stone { display: inline-block; aspect-ratio: 5 / 3; min-width: 14px; border-radius: 3px; background: var(--wc-mortar); }
+.s-unseen { background: var(--wc-mortar); }
+.s-0 { background: var(--wc-stone-0); }
+.s-1 { background: var(--wc-stone-1); }
+.s-2 { background: var(--wc-stone-2); }
+.s-3 { background: var(--wc-stone-3); }
+.s-4 { background: var(--wc-primary); }
+.s-5 { background: var(--wc-gold); }
+.wc-stage-tabs { flex-wrap: wrap; }
+.wc-stone-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.wc-stone-btn { position: relative; min-height: 52px; border: none; border-radius: 8px; font: 700 1.05rem var(--wc-font-sans); color: #fff; cursor: pointer; padding: 0.4rem; }
+.wc-stone-btn.s-unseen { color: var(--wc-muted); }
+.wc-stone-btn.s-0, .wc-stone-btn.s-1 { color: var(--wc-text); }
+.wc-stone-btn.s-5 { color: #2B2B2B; }
+.wc-stone-btn:focus-visible { outline: 3px solid var(--wc-calm); outline-offset: 2px; }
+.wc-stone-heart { color: var(--wc-banner); font-size: 0.85rem; margin-left: 0.25rem; }
+.wc-stone-btn .wc-stone-heart { position: absolute; top: 2px; right: 6px; color: inherit; }
+.wc-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 1rem; font-size: 0.9rem; color: var(--wc-muted); }
+.wc-legend i { display: inline-block; width: 20px; margin-right: 0.35rem; vertical-align: -2px; }
 
 .wc-stone-settle {
   animation: wcSettle 250ms ease-out;

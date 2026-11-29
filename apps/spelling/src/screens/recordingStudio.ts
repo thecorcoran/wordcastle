@@ -154,8 +154,8 @@ export function renderRecordingStudio(
     const item = orderedItems[currentIndex] ?? orderedItems[0]!;
     const meta = item.meta as unknown as WordMeta;
 
-    // Wing 1 coverage counter
-    const wing1Items = pack.items.filter((i) => i.superGroupId === 'fry-wing-01');
+    // Stage 2 coverage counter
+    const wing1Items = pack.items.filter((i) => i.superGroupId === 'stage-2');
     const wing1Recorded = wing1Items.filter((i) => recordedKeys.has(`${i.id}:word`)).length;
 
     const micCard = !micReady
@@ -189,7 +189,7 @@ export function renderRecordingStudio(
     const navRow = h(
       'div',
       { className: 'wc-row-actions', style: { justifyContent: 'space-between', marginBottom: '1rem' } },
-      h('span', { className: 'wc-muted' }, `${wing1Recorded} of ${wing1Items.length} recorded (Wing 1)`),
+      h('span', { className: 'wc-muted' }, `${wing1Recorded} of ${wing1Items.length} recorded (Stage 2)`),
       h(
         'div',
         { className: 'wc-row-actions' },

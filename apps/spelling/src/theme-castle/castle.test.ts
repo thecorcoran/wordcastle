@@ -38,6 +38,6 @@ describe('castle theme', () => {
     const fullView = computeProgressView(pack, fullStates, NOW, [], 30);
     expect(() => theme.renderHomePreview(previewRoot, fullView)).not.toThrow();
     expect(() => theme.renderProgress(fullRoot, fullView, {})).not.toThrow();
-    expect(fullView.masteredCount).toBe(1000);
+    expect(fullView.masteredCount).toBe(999);
   });
 });

@@ -1,6 +1,6 @@
 import type { Item, LearningPack, Exercise } from '@word-castle/core';
 import { FIRST_100_META, type WordMeta } from './fry/first100.js';
-import { buildRemaining900Meta } from './fry/remaining900.js';
+import { FRY_STAGED } from './fry/staged.js';
 
 export interface WordItem extends Item {
   meta: WordMeta & Record<string, unknown>;
@@ -11,31 +11,47 @@ export interface CustomWordStoreData {
   customWords?: Array<{ id: string; word: string; sentence: string; sounds?: WordMeta['sounds']; heartIndexes?: number[] }>;
 }
 
-function pad3(n: number): string {
-  return String(n).padStart(3, '0');
-}
-
 function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
+/**
+ * Builds the Fry items in reading-path order: stage 2 (first words) → 3 (blends and digraphs)
+ * → 4 (vowel patterns) → 5 (longer words), each stage in Fry frequency order, in rooms of 25.
+ * Item ids keep each word's original Fry rank, so saved progress stays attached to the same word.
+ */
 export function buildFryItems(): WordItem[] {
-  const first100Set = new Set(FIRST_100_META.map((m) => m.word.toLowerCase()));
-  const remaining = buildRemaining900Meta(first100Set);
-  const allMeta: WordMeta[] = [...FIRST_100_META, ...remaining];
+  const curated = new Map(FIRST_100_META.map((m) => [m.word.toLowerCase(), m]));
+  const items: WordItem[] = [];
+  const roomCount: Record<number, number> = {};
+  const inStage: Record<number, number> = {};
 
-  return allMeta.map((meta, idx) => {
-    const setNum = Math.floor(idx / 25) + 1;
-    const wingNum = Math.floor(idx / 100) + 1;
-    const slug = meta.word.toLowerCase().replace(/[^a-z0-9']/g, '');
-    return {
-      id: `fry:${String(idx + 1).padStart(4, '0')}:${slug}`,
-      groupId: `fry-set-${pad3(setNum)}`,
-      superGroupId: `fry-wing-${pad2(wingNum)}`,
+  FRY_STAGED.forEach(([rank, word, stage, heart, sounds, heartIndexes], idx) => {
+    const n = inStage[stage] ?? 0;
+    inStage[stage] = n + 1;
+    const room = Math.floor(n / 25) + 1;
+    roomCount[stage] = room;
+    const slug = word.toLowerCase().replace(/[^a-z0-9']/g, '');
+    const fromFirst100 = curated.get(word.toLowerCase());
+    const meta: WordMeta = fromFirst100
+      ? { ...fromFirst100 }
+      : {
+          word,
+          sentence: `The teacher asked us to spell the word ${word} today.`,
+          sounds: sounds.map(([g, p]) => ({ g, p })),
+          heartIndexes,
+          ttsText: word,
+          needsReview: true,
+        };
+    items.push({
+      id: `fry:${String(rank).padStart(4, '0')}:${slug}`,
+      groupId: `stage-${stage}-room-${pad2(room)}`,
+      superGroupId: `stage-${stage}`,
       order: idx,
-      meta: { ...meta },
-    };
+      meta: { ...meta, fryRank: rank, stage, isHeartWord: heart === 1 },
+    });
   });
+  return items;
 }
 
 export const FRY_BASE_ITEMS: WordItem[] = buildFryItems();
@@ -62,7 +78,7 @@ export function applyCustomWordData(
     result.push({
       id: cw.id,
       groupId: 'family-words',
-      superGroupId: 'fry-wing-01',
+      superGroupId: 'stage-2',
       order: baseItems.length + idx,
       meta: {
         word: cw.word,
@@ -112,10 +128,11 @@ export function createSpellingPack(
       for (const gid of groupsInOrder) {
         if (gid === 'family-words') continue;
         const inGroup = allItems.filter((it) => it.groupId === gid);
-        // Sample 3 items spread across the 25-word set
-        if (inGroup[0]) sampled.push(inGroup[0]);
-        if (inGroup[12]) sampled.push(inGroup[12]);
-        if (inGroup[24]) sampled.push(inGroup[24]);
+        // Sample 3 items spread across the room (rooms hold up to 25 words)
+        const last = inGroup.length - 1;
+        for (const i of new Set([0, Math.floor(last / 2), last])) {
+          if (inGroup[i]) sampled.push(inGroup[i]);
+        }
       }
       return sampled;
     },

@@ -3,9 +3,11 @@ import { FRY_BASE_ITEMS } from '../src/pack/pack.js';
 export function validateFryPack(): string[] {
   const errors: string[] = [];
 
-  if (FRY_BASE_ITEMS.length !== 1000) {
-    errors.push(`Expected 1000 items, got ${FRY_BASE_ITEMS.length}`);
+  // The published Fry list repeats "sit", so it holds 999 distinct words.
+  if (FRY_BASE_ITEMS.length !== 999) {
+    errors.push(`Expected 999 items, got ${FRY_BASE_ITEMS.length}`);
   }
+  let lastStage = 0;
 
   const seenWords = new Set<string>();
   const seenIds = new Set<string>();
@@ -40,9 +42,15 @@ export function validateFryPack(): string[] {
       errors.push(`Missing heartIndexes array for ${item.id}`);
     }
 
-    if (item.order >= 100 && item.meta.needsReview !== true) {
-      errors.push(`Item ${item.id} (index ${item.order}) must be flagged needsReview: true`);
+    const rank = Number(item.meta.fryRank);
+    if (rank > 100 && item.meta.needsReview !== true) {
+      errors.push(`Item ${item.id} (Fry rank ${rank}) must be flagged needsReview: true`);
     }
+    const stage = Number(item.meta.stage);
+    if (stage < lastStage) {
+      errors.push(`Item ${item.id} is out of stage order`);
+    }
+    lastStage = stage;
   }
 
   return errors;

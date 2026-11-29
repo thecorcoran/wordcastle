@@ -2,7 +2,8 @@
 
 A child-friendly, offline-first spelling app built on a reusable spaced-retrieval learning engine (`@word-castle/core`).
 
-- **Fry 1000 Instant Words** taught in frequency order, grouped into 40 rooms of 25 words across 10 castle wings.
+- **Fry Instant Words** (999 distinct words) sorted by phonics stage to match the Learning Folk reading path: stage 2 first words, 3 blends and digraphs, 4 vowel patterns, 5 longer words. Heart words (irregular spellings) are marked and placed where children meet them. See `apps/spelling/scripts/fry-stage/`.
+- **Simple stone wall:** each word is one stone, colored by how well it is known. No badges or streaks.
 - **Parent's Voice First:** Record words, sentences, and slow pronunciations in your own voice, with automatic fallback to device text-to-speech.
 - **Castle Theme:** Every word is a stone that grows from Plan → Quarried → Chiseled → Laid → Mortared → Polished → Crowned. Nothing ever crumbles or breaks.
 - **100% On-Device:** No accounts, no tracking, no network calls after install. See [PRIVACY.md](./PRIVACY.md).
@@ -28,7 +29,7 @@ npm run dev           # Start Word Castle dev server
 npm run test          # Run all unit tests
 npm run lint          # Lint TypeScript sources
 npm run build         # Production build
-npm run validate:pack # Validate Fry 1000 word pack
+npm run validate:pack # Validate the Fry word pack
 ```
 
 ## Manual Test Script
