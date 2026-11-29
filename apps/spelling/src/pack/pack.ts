@@ -1,5 +1,6 @@
 import type { Item, LearningPack, Exercise } from '@word-castle/core';
 import { FIRST_100_META, type WordMeta } from './fry/first100.js';
+import { FRY_SENTENCES } from './fry/sentences.js';
 import { FRY_STAGED } from './fry/staged.js';
 
 export interface WordItem extends Item {
@@ -37,7 +38,7 @@ export function buildFryItems(): WordItem[] {
       ? { ...fromFirst100 }
       : {
           word,
-          sentence: `The teacher asked us to spell the word ${word} today.`,
+          sentence: FRY_SENTENCES[word] ?? `Can you spell the word ${word}?`,
           sounds: sounds.map(([g, p]) => ({ g, p })),
           heartIndexes,
           ttsText: word,
