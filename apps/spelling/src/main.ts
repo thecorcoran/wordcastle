@@ -23,6 +23,7 @@ import { createCastleTheme } from './theme-castle/castle.js';
 interface LFFamilyApi {
   storage(): { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem(k: string): void };
   chip(): unknown;
+  active(): { id: string; name: string } | null;
 }
 function family(): LFFamilyApi | undefined {
   return (window as unknown as { LFFamily?: LFFamilyApi }).LFFamily;
@@ -47,6 +48,9 @@ function boot(): void {
   const fam = family();
   const store = new StateStore('word-castle', fam ? fam.storage() : window.localStorage);
   if (fam) fam.chip();
+  // The child's name comes from the family, so it is only typed once across Learning Folk.
+  const famKid = fam ? fam.active() : null;
+  if (famKid && store.getState().childName !== famKid.name) store.update((prev) => ({ ...prev, childName: famKid.name }));
   const audioStore = new AudioStore('word-castle-audio');
   const player = new AudioPlayer(audioStore, () => ({
     soundEnabled: store.getState().settings.soundEnabled,

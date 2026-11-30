@@ -25,6 +25,13 @@ function downloadBlob(bytes: Uint8Array, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** The child's name from the Learning Folk family, when the app runs inside learningfolk.com. */
+function familyName(): string | null {
+  const fam = (globalThis as unknown as { LFFamily?: { active(): { name: string } | null } }).LFFamily;
+  const kid = fam && typeof fam.active === 'function' ? fam.active() : null;
+  return kid ? kid.name : null;
+}
+
 export function renderCoreSettings(opts: SettingsPanelOptions): HTMLElement {
   const { store, audioStore, groupsInOrder, onMessage, onRefresh } = opts;
   const state = store.getState();
@@ -171,7 +178,12 @@ export function renderCoreSettings(opts: SettingsPanelOptions): HTMLElement {
       'div',
       { className: 'wc-card' },
       h('h3', null, 'Learning & Display'),
-      h('label', { className: 'wc-field' }, h('span', null, 'Child Name'), nameInput),
+      h(
+        'label',
+        { className: 'wc-field' },
+        h('span', null, 'Child Name'),
+        familyName() ? h('span', null, `${familyName()} (change it in Our family: learningfolk.com/family)`) : nameInput,
+      ),
       h('label', { className: 'wc-field' }, h('span', null, 'Session Minutes'), minutesInput),
       h('label', { className: 'wc-field' }, h('span', null, 'New Words Per Session'), newPerSessionInput),
       h('label', { className: 'wc-field' }, h('span', null, 'Parent PIN (optional)'), pinInput),

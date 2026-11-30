@@ -79,8 +79,8 @@ export function renderOnboardingScreen(
         h(
           'div',
           { className: 'wc-row-actions', style: { marginTop: '1.5rem', justifyContent: 'space-between' } },
-          btn('Skip placement', () => finishOnboarding(0), 'ghost'),
-          btn('Find my starting spot →', startPlacement, 'primary', { className: 'wc-btn-hero' }),
+          btn('Skip placement', () => { player.unlockAudio(); finishOnboarding(0); }, 'ghost'),
+          btn('Find my starting spot →', () => { player.unlockAudio(); startPlacement(); }, 'primary', { className: 'wc-btn-hero' }),
         ),
       ),
     );
@@ -166,5 +166,12 @@ export function renderOnboardingScreen(
     finishOnboarding(placedCount);
   };
 
-  showNameStep();
+  const famKid = (window as unknown as { LFFamily?: { active(): { name: string } | null } }).LFFamily?.active();
+  if (famKid) {
+    childName = famKid.name;
+    store.update((prev) => ({ ...prev, childName }));
+    showVoiceExplainer();
+  } else {
+    showNameStep();
+  }
 }
