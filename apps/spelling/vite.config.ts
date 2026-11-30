@@ -14,6 +14,14 @@ export default defineConfig({
       includeAssets: ['icons/castle-192.svg', 'icons/castle-512.svg'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
+        // The Learning Folk family list, shared across learningfolk.com, so it works offline too.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname === '/family/family.js',
+            handler: 'NetworkFirst',
+            options: { cacheName: 'lf-family' },
+          },
+        ],
       },
       manifest: {
         name: 'Word Castle',

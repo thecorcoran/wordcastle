@@ -19,13 +19,34 @@ import { runPlayScreen, type SessionSummaryData } from './screens/play.js';
 import { renderSummaryScreen } from './screens/summary.js';
 import { createCastleTheme } from './theme-castle/castle.js';
 
+// The Learning Folk family (learningfolk.com/family/family.js) keeps each child's castle apart.
+interface LFFamilyApi {
+  storage(): { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem(k: string): void };
+  chip(): unknown;
+}
+function family(): LFFamilyApi | undefined {
+  return (window as unknown as { LFFamily?: LFFamilyApi }).LFFamily;
+}
+function loadFamily(): Promise<void> {
+  return new Promise((resolve) => {
+    if (family() || !/learningfolk\.com$|^localhost$/.test(location.hostname)) return resolve();
+    const s = document.createElement('script');
+    s.src = '/family/family.js';
+    s.onload = () => resolve();
+    s.onerror = () => resolve();
+    document.head.appendChild(s);
+  });
+}
+
 function boot(): void {
   const root = document.getElementById('app');
   if (!root) return;
 
   void requestPersistentStorage();
 
-  const store = new StateStore('word-castle');
+  const fam = family();
+  const store = new StateStore('word-castle', fam ? fam.storage() : window.localStorage);
+  if (fam) fam.chip();
   const audioStore = new AudioStore('word-castle-audio');
   const player = new AudioPlayer(audioStore, () => ({
     soundEnabled: store.getState().settings.soundEnabled,
@@ -129,4 +150,4 @@ function boot(): void {
   goHome();
 }
 
-boot();
+void loadFamily().then(boot);
