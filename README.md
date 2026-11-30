@@ -1,3 +1,5 @@
+> **Word Castle now lives at [learningfolk.com/reading/word-castle](https://learningfolk.com/reading/word-castle/)**, part of Learning Folk. This repository is still its source. To publish a change: build with `npm run build --workspace=packages/core && npm run build --workspace=apps/spelling -- --base=/reading/word-castle/`, then copy `apps/spelling/dist/` into the learningfolk repository's `reading/word-castle/`. GitHub Pages here serves only the page that brings families' progress across (`forwarding/`).
+
 # Word Castle
 
 A child-friendly, offline-first spelling app built on a reusable spaced-retrieval learning engine (`@word-castle/core`).

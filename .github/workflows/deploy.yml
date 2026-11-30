@@ -28,12 +28,15 @@ jobs:
       - run: npm run test
       - run: npm run validate:pack
       - run: npm run build --workspace=packages/core
-      - run: npm run build --workspace=apps/spelling -- --base=/${{ github.event.repository.name }}/spelling/
-      - name: Prepare Pages artifact
+      - run: npm run build --workspace=apps/spelling -- --base=/reading/word-castle/
+      # Word Castle now lives at learningfolk.com/reading/word-castle/ (copy apps/spelling/dist there).
+      # This address only serves the one-time page that brings a family's progress across.
+      - name: Prepare Pages artifact (forwarding page)
         run: |
           mkdir -p _site/spelling
-          cp -r apps/spelling/dist/* _site/spelling/
-          echo '<!doctype html><meta http-equiv="refresh" content="0; url=./spelling/">' > _site/index.html
+          cp forwarding/index.html _site/index.html
+          cp forwarding/index.html _site/spelling/index.html
+          cp forwarding/sw.js _site/spelling/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
